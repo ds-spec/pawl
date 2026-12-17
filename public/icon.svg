@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Pawl's favicon: the P from the PAWL block wordmark, in violet, with the orange citation block beside it -->
+  <rect width="64" height="64" rx="14" fill="#0a0a0b" shape-rendering="geometricPrecision"/>
+  <g fill="#a99dff">
+    <rect x="12" y="16" width="24" height="8"/>
+    <rect x="12" y="24" width="8" height="24"/>
+    <rect x="28" y="24" width="8" height="8"/>
+    <rect x="20" y="32" width="16" height="8"/>
+  </g>
+  <rect x="44" y="40" width="8" height="8" fill="#ff9f43"/>
+</svg>

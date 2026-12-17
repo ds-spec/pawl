@@ -1,0 +1,43 @@
+{
+  "name": "pawl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Pawl: the open-source, agent-first support agent. Waitlist site.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "waitlist": "node scripts/waitlist-csv.mjs",
+    "build:cf": "vite build",
+    "preview:cf": "wrangler dev --config dist/server/wrangler.json",
+    "deploy": "rm -rf dist .vinext/cache && vite build && wrangler deploy --config dist/server/wrangler.json",
+    "db:migrate": "wrangler d1 migrations apply pawl-waitlist --remote",
+    "waitlist:live": "wrangler d1 execute pawl-waitlist --remote --json --command \"SELECT position, name, email, company, role, volume, docs, kind, places, use, at FROM applications ORDER BY position\"",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "motion": "^14.5.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vinext/cloudflare": "^1.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "@vitejs/plugin-rsc": "^0.5.38",
+    "react-server-dom-webpack": "^19.3.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5",
+    "vinext": "^1.4.0",
+    "vite": "^8.3.5",
+    "wrangler": "^4.156.0"
+  }
+}

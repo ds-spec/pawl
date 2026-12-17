@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@source "../components";
+
+/* Pawl's own tokens. Pure black, the product is the only light. Colour means status only:
+   blue is Pawl reading or yours, green answered, amber waiting for a person, red a rule that stopped it. */
+/* Pawl's tokens. Light paper: white page, warm panels with a dot grid, ink buttons. Colour means status only:
+   blue is Pawl reading and its sources, green answered, amber waiting for a person, red a rule that stopped it. */
+:root {
+  /* a neutral black (not pure #000), with Prism's structure: after the Prism screen the owner pointed at, sampled from the image: flat graphite, hairlines one step lighter,
+     chips two steps lighter, white text with two soft greys. No colour accent; colour only for status. */
+  color-scheme: dark;
+  --pw-page: #0a0a0b;
+  --pw-paper: #0f0f10;
+  --pw-paper-2: #141415;
+  --pw-dot: rgb(255 255 255 / 0.05);
+  --pw-raise: #0f0f10;
+  --pw-raise-2: #141415;
+  --pw-raise-3: #1c1c1e;
+  --pw-fg: #ffffff;
+  --pw-fg-2: #d4d4d8;
+  --pw-mut: #9f9fa6;
+  --pw-mut-2: #6b6b72;
+  --pw-hair: #1c1c1f;
+  --pw-hair-2: #27272a;
+  /* Pawl's one colour, after Command Code's indigo and Prism's lavender: violet, used boldly in a few places */
+  --pw-accent: #6e5bff;
+  --pw-violet-2: #a99dff;
+  --pw-violet-ink: #15112e;
+  --pw-go: #4cb782;
+  --pw-hold: #f2c94c;
+  --pw-stop: #eb5757;
+  --pw-btn: #ffffff;
+  --pw-btn-fg: #0a0a0b;
+  --pw-lit: #17171a;
+  --pw-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px #232326, 0 12px 40px rgb(0 0 0 / 0.6);
+  color: var(--pw-fg);
+}
+
+@theme inline {
+  --color-page: var(--pw-page);
+  --color-paper: var(--pw-paper);
+  --color-paper-2: var(--pw-paper-2);
+  --color-raise: var(--pw-raise);
+  --color-raise-2: var(--pw-raise-2);
+  --color-raise-3: var(--pw-raise-3);
+  --color-fg: var(--pw-fg);
+  --color-fg-2: var(--pw-fg-2);
+  --color-mut: var(--pw-mut);
+  --color-mut-2: var(--pw-mut-2);
+  --color-hair: var(--pw-hair);
+  --color-hair-2: var(--pw-hair-2);
+  --color-accent: var(--pw-accent);
+  --color-violet-2: var(--pw-violet-2);
+  --color-violet-ink: var(--pw-violet-ink);
+  --color-go: var(--pw-go);
+  --color-hold: var(--pw-hold);
+  --color-stop: var(--pw-stop);
+  --color-btn: var(--pw-btn);
+  --color-btn-fg: var(--pw-btn-fg);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-gmono), ui-monospace, monospace;
+  --shadow-window: var(--pw-shadow);
+}
+
+html {
+  background: var(--pw-page);
+  scroll-padding-top: 72px;
+}
+body {
+  margin: 0;
+  background: var(--pw-page);
+  color: var(--pw-fg);
+  font-family: var(--font-sans);
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* one focus ring for everything, shown only from the keyboard */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--pw-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* reveal: sections rise in once as they arrive (Reveal.tsx marks them) */
+.js [data-rise] { opacity: 0; transform: translateY(12px); transition: opacity .7s cubic-bezier(.2,.9,.25,1), transform .7s cubic-bezier(.2,.9,.25,1); }
+.js [data-rise][data-in] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-rise] { opacity: 1; transform: none; transition: none; }
+}
+
+/* line icons (IconGrid): a stroke draws itself in once when its cell is hovered */
+@keyframes pw-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pw-draw { stroke-dasharray: 1; animation: pw-draw .55s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .pw-draw { animation: none; }
+}
+
+/* film grain for the violet blocks */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
